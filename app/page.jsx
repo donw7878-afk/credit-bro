@@ -9,6 +9,7 @@ import Pricing from "./components/Pricing";
 import Faq from "./components/Faq";
 import FinalCta from "./components/FinalCta";
 import Footer from "./components/Footer";
+import FloatingWaitlistButtons from "./components/FloatingWaitlistButtons";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       <Faq />
       <FinalCta />
       <Footer />
+      <FloatingWaitlistButtons />
     </main>
   );
 }

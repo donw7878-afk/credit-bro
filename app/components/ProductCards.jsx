@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { VIEWPORT } from "./motion";
+import { VIEWPORT, MotionLink } from "./motion";
 
 const BUREAU_LOGOS = [
   { src: "/assets/experian.svg", alt: "Experian" },
@@ -160,14 +160,14 @@ function PackageCard() {
       </div>
 
       {/* CTA */}
-      <motion.a
-        href="#final-cta"
+      <MotionLink
+        href="/waitlist"
         whileHover={{ scale: 1.02, y: -2 }}
         whileTap={{ scale: 0.98 }}
         className="glow-ring-ember btn-shimmer relative mt-8 block w-full rounded-full bg-gradient-to-r from-ember-400 via-ember-500 to-ember-600 py-4.5 text-center font-display text-lg font-extrabold text-white shadow-[0_12px_44px_rgba(255,122,31,0.45)]"
       >
         Activate My Dashboard →
-      </motion.a>
+      </MotionLink>
     </motion.article>
   );
 }
@@ -334,15 +334,15 @@ function EcosystemCard() {
         ))}
       </motion.ul>
 
-      <motion.a
-        href="#final-cta"
+      <MotionLink
+        href="/waitlist"
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         className="ring-border-vivid mt-7 block w-full rounded-full py-3.5 text-center font-display text-sm font-extrabold text-gold-200 [text-shadow:0_0_12px_rgba(233,189,85,0.5)] transition-colors hover:text-white"
         style={{ "--ring-bg": "#14171f" }}
       >
         Stay in the Ecosystem → Join the Waitlist
-      </motion.a>
+      </MotionLink>
     </motion.article>
   );
 }

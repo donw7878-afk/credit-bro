@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { VIEWPORT } from "./motion";
+import { VIEWPORT, MotionLink } from "./motion";
 
 export default function FinalCta() {
   return (
@@ -48,14 +48,14 @@ export default function FinalCta() {
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.35 }}
           className="mt-12 flex justify-center"
         >
-          <motion.a
-            href="#"
+          <MotionLink
+            href="/waitlist"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.97 }}
             className="glow-ring btn-shimmer relative rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-10 py-5 font-display text-lg font-bold text-space-950 shadow-[0_15px_60px_rgba(233,189,85,0.45)]"
           >
             Get Started Today →
-          </motion.a>
+          </MotionLink>
         </motion.div>
 
         <motion.p

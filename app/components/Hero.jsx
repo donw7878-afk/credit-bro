@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { CountUp } from "./motion";
+import { CountUp, MotionLink } from "./motion";
+import HeroSignupForm from "./HeroSignupForm";
 
 const HEADLINE = ["Fix Your Past.", "Build Your Future.", "Bank Daily."];
 
@@ -112,8 +113,8 @@ export default function Hero() {
             variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 1.25 } } }}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <motion.a
-              href="#final-cta"
+            <MotionLink
+              href="/waitlist"
               variants={{
                 hidden: { opacity: 0, scale: 0.9 },
                 show: {
@@ -127,7 +128,7 @@ export default function Hero() {
               className="btn-shimmer rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-8 py-4 font-display text-base font-bold text-space-950 shadow-[0_10px_44px_rgba(233,189,85,0.4)]"
             >
               Activate My Dashboard →
-            </motion.a>
+            </MotionLink>
             <motion.a
               href="#how-it-works"
               variants={{
@@ -145,6 +146,9 @@ export default function Hero() {
               See How It Works
             </motion.a>
           </motion.div>
+
+          {/* Inline early-access capture */}
+          <HeroSignupForm />
 
           {/* Trust strip — slides in left to right */}
           <motion.ul
@@ -177,10 +181,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: -20, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="-mt-6 mb-2 hidden w-56 self-end drop-shadow-[0_18px_40px_rgba(0,0,0,0.45)] md:block lg:w-72 xl:w-80"
+            className="-mt-6 mb-2 hidden w-42 self-end drop-shadow-[0_18px_40px_rgba(0,0,0,0.45)] md:block lg:w-54 xl:w-60"
           />
 
-          <motion.div style={{ y: parallaxY }} className="relative mx-auto mt-16 w-full max-w-md">
+          <motion.div style={{ y: parallaxY }} className="relative mx-auto mt-25 w-full max-w-md">
             <motion.div
               initial={{ opacity: 0, x: 60, rotate: 3 }}
               animate={{ opacity: 1, x: 0, rotate: 0 }}
@@ -198,7 +202,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, ease: "easeOut", delay: 1.3 }}
-                  className="pointer-events-none absolute -top-[106px] left-1/2 z-10 w-60 -translate-x-1/2 drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)] sm:w-64"
+                  className="pointer-events-none absolute -top-[104px] left-1/2 z-10 w-60 -translate-x-1/2 drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)] sm:w-64"
                 />
                 <div className="glass-dark shimmer-host rounded-3xl p-6 shadow-[0_40px_120px_rgba(0,0,0,0.6)]">
                   <DashboardMock />

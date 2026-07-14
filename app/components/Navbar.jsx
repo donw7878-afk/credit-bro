@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { MotionLink } from "./motion";
 
 const LINKS = [
   { label: "Products", href: "#products" },
@@ -69,15 +70,14 @@ export default function Navbar() {
           ))}
         </div>
 
-        <motion.a
-          href="#final-cta"
-          onClick={(e) => scrollToAnchor(e, "#final-cta")}
+        <MotionLink
+          href="/waitlist"
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
           className="rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-5 py-2 font-display text-sm font-bold text-space-950 shadow-[0_0_24px_rgba(233,189,85,0.35)]"
         >
           Get Started
-        </motion.a>
+        </MotionLink>
       </nav>
     </motion.header>
   );

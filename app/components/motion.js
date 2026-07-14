@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useMotionValue, animate } from "framer-motion";
+import Link from "next/link";
+import { motion, useInView, useMotionValue, animate } from "framer-motion";
 
 /* Global motion rules: whileInView, once, -80px margin */
 export const VIEWPORT = { once: true, margin: "-80px" };
+
+/* next/link with framer-motion props (client-side nav + prefetch) */
+export const MotionLink = motion.create(Link);
 
 /* Default entrance: y:60 fade, 0.75s easeOut */
 export const fadeUp = {

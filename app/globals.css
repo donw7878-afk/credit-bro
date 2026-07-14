@@ -204,6 +204,87 @@ body {
   animation: ring-rotate 4s linear infinite;
 }
 
+/* ── Floating waitlist buttons ────────────────────────── */
+
+/* Layered warm gold glow that hugs the shaka hand silhouette */
+.shaka-glow {
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8)) drop-shadow(0 0 24px rgba(245, 158, 11, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.shaka-glow:hover {
+  filter: drop-shadow(0 0 16px rgba(251, 191, 36, 1)) drop-shadow(0 0 36px rgba(245, 158, 11, 0.75))
+    drop-shadow(0 0 64px rgba(242, 90, 5, 0.4));
+}
+
+/* Clips the sheen sweep to the hand image's silhouette */
+.shaka-sheen-mask {
+  -webkit-mask-image: url("/assets/hang_loose.png");
+  mask-image: url("/assets/hang_loose.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Sheen bar sweeping across the hand (clipped to the shape) every 6s */
+@keyframes shaka-shine {
+  0% { transform: translateX(0) skewX(-12deg); }
+  22% { transform: translateX(180px) skewX(-12deg); }
+  100% { transform: translateX(180px) skewX(-12deg); }
+}
+
+.shaka-shine {
+  animation: shaka-shine 6s ease-in-out infinite;
+}
+
+/* Gold pill with rotating gold→orange→amber conic border */
+.ring-border-gold {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(135deg, #f9e7b8 0%, #e9bd55 40%, #ff9e3d 78%, #ffbe76 100%) padding-box,
+    conic-gradient(from var(--ring-angle), #e9bd55, #ff7a1f 30%, #f25a05 50%, #ffbe76 72%, #e9bd55) border-box;
+  animation: ring-rotate 3s linear infinite;
+}
+
+/* Deep layered neon glow, intensifies on hover */
+.waitlist-glow {
+  box-shadow:
+    0 0 18px rgba(233, 189, 85, 0.55),
+    0 0 48px rgba(255, 158, 61, 0.4),
+    0 0 110px rgba(242, 90, 5, 0.28),
+    0 14px 40px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.3s ease;
+}
+
+.waitlist-glow:hover {
+  box-shadow:
+    0 0 28px rgba(233, 189, 85, 0.9),
+    0 0 80px rgba(255, 158, 61, 0.65),
+    0 0 160px rgba(242, 90, 5, 0.5),
+    0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Metallic sheen sweep every 3s (overlay span, keeps tooltip unclipped) */
+.btn-shimmer-3s {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.btn-shimmer-3s::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: btn-shimmer 3s ease-in-out infinite;
+}
+
 /* ── Final CTA pulsing glow ring ──────────────────────── */
 
 @keyframes glow-ring {

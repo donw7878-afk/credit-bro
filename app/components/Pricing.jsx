@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { VIEWPORT } from "./motion";
+import { VIEWPORT, MotionLink } from "./motion";
 
 const BUREAU_LOGOS = [
   { src: "/assets/experian.svg", alt: "Experian" },
@@ -67,14 +67,14 @@ export default function Pricing() {
             </div>
           </div>
 
-          <motion.a
-            href="#final-cta"
+          <MotionLink
+            href="/waitlist"
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.98 }}
             className="glow-ring-ember btn-shimmer relative mx-auto mt-9 block w-full max-w-md rounded-full bg-gradient-to-r from-ember-400 via-ember-500 to-ember-600 py-4.5 text-center font-display text-lg font-extrabold text-white shadow-[0_12px_44px_rgba(255,122,31,0.45)]"
           >
             Activate My Dashboard →
-          </motion.a>
+          </MotionLink>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/40">
             No hard pull · Cancel anytime · 110% money-back guarantee
           </p>
