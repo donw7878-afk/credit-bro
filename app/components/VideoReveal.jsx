@@ -101,7 +101,7 @@ export default function VideoReveal() {
               {!failed && (
                 <video
                   ref={videoRef}
-                  src="/assets/video.mov"
+                  src="https://creditbro-videos.b-cdn.net/video.mov"
                   loop
                   playsInline
                   preload="auto"
