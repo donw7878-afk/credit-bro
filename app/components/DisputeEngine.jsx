@@ -48,7 +48,7 @@ function DealerVideo() {
         <div className="relative aspect-[1080/1602] overflow-hidden rounded-[22px] bg-pewter-950">
           <video
             ref={videoRef}
-            src="/assets/dealer-movie.mov"
+            src="https://creditbro-videos.b-cdn.net/dealer-movie.mov"
             playsInline
             loop
             preload="metadata"
